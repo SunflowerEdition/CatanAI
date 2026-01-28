@@ -19,6 +19,16 @@ class Edge:
         """
         self.owned_by = None
 
+    def set_owner(self, player):
+        """
+        Sets the owner of the edge.
+
+        :param player: The player who owns the edge.
+        :return: None
+        """
+        if self.owned_by is not None:
+            raise ValueError(f"Attempting to set owner of edge {self.index} to player {player.index} (Already owned by player {self.owned_by.index}).")
+        self.owned_by = player
 
     def get_neighbour(self, node):
         """
@@ -31,3 +41,4 @@ class Edge:
         for neighbouring_node in self.nodes:
             if neighbouring_node != node:
                 return neighbouring_node
+        raise ValueError(f"No neighbouring node found for node {node.index}! (Edge {self.index})")

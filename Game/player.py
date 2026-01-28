@@ -36,12 +36,16 @@ class Player:
         NOTE: FOR THE MOMENT, THIS SIMPLY SELECTS RANDOMLY
 
         :param board: The game board
-        :return: (Settlement index, Road index) tuple
+        :return: (Node, Edge) tuple
         """
         # Get all legal nodes and select one randomly
-        node = random.choice(board.get_all_legal_nodes())
+        legal_start_nodes = board.get_all_legal_starting_nodes()
+        print(f"{len(legal_start_nodes)} POSSIBLE NODES")
+        node = random.choice(board.get_all_legal_starting_nodes())
 
         # Get all legal edges from that node and select one randomly
+        legal_edges = node.get_unowned_edges()
+        print(f"{len(legal_edges)} POSSIBLE EDGES")
         edge = random.choice(node.get_unowned_edges())
 
-        return node.index, edge.index
+        return node, edge

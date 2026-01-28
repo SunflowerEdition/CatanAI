@@ -21,6 +21,16 @@ class Node:
         self.owned_by = None
         self.city = False
 
+    def set_owner(self, player):
+        """
+        Sets the owner of the node.
+
+        :param player: The player who owns the node.
+        :return: None
+        """
+        if self.owned_by is not None:
+            raise ValueError(f"Attempting to set owner of node {self.index} to player {player.index} (Already owned by player {self.owned_by.index}).")
+        self.owned_by = player
 
     def get_unowned_edges(self):
         """

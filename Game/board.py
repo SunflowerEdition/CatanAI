@@ -63,27 +63,26 @@ class Board:
             self.tiles[tile_index].reset(resource_type, dice_value)
 
 
-    def get_all_legal_nodes(self):
+    def get_all_legal_starting_nodes(self):
         """
-        Selects all nodes that can be legally built on. This is
-        used during the build phase at the start of the game to
-        determine legal settlement placements.
+        Selects all nodes that are legal to build on at the start.
+        Used at the start of the game when selecting starting positions.
 
-        :return: List of legal nodes
+        :return: List of legal starting nodes.
         """
         # All nodes start as legal
-        legal_nodes_indices = [1] * len(self.nodes)
+        legal_nodes = [True] * len(self.nodes)
 
         for node in self.nodes:
             # If node is owned,
             if node.owned_by is not None:
                 # The node itself is not legal
-                legal_nodes_indices[node.index] = 0
+                legal_nodes[node.index] = False
 
                 # All neighbouring nodes are illegal
                 for edge in node.edges:
                     neighbouring_node = edge.get_neighbour(node)
-                    legal_nodes_indices[neighbouring_node.index] = 0
+                    legal_nodes[neighbouring_node.index] = False
 
         # Create and return list of nodes from the indices
-        return [self.nodes[i] for i in  legal_nodes_indices]
+        return [self.nodes[index] for index, legal in enumerate(legal_nodes) if legal]

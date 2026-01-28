@@ -56,7 +56,7 @@ class Renderer:
         ]
 
         # Used to get the color based on the player's index
-        self.player_colour = [(255, 0, 0), (0, 0, 255), (255, 255, 255), (255, 165, 0)]
+        self.player_colour = [(255, 0, 0), (0, 0, 255), (30, 30, 30), (220, 120, 20) ]
 
 
     def reset(self):
