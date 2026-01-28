@@ -103,6 +103,7 @@ def create_four_player_board():
     for tile_index, node_indices in enumerate(tile_to_nodes):
         for node_index in node_indices:
             tiles[tile_index].nodes.append(nodes[node_index])
+            nodes[node_index].tiles.append(tiles[tile_index])
 
     # Add (Tile - Edge) relationships
     for tile_index, edge_indices in enumerate(tile_to_edges):

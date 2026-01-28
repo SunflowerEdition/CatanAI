@@ -239,6 +239,32 @@ class Renderer:
                         # Circle for settlement
                         pygame.draw.circle(self.dynamic_surface, self.player_colour[node.owned_by.index], (int(pos_x), int(pos_y)), int(radius))
 
+        # Draw the player stats
+        font = pygame.font.Font(None, 28)
+        start_x = 10
+        start_y = 10
+        line_height = font.get_linesize()
+        player_spacing = self.window_height / 4
+        y = start_y
+
+        for player_index in range(4):
+            player = self.game.players[player_index]
+            lines = [
+                f"Player {player.index} (VP: {player.victory_points})",
+                f"Wool: {player.num_wool}",
+                f"Bricks: {player.num_brick}",
+                f"Lumber: {player.num_lumber}",
+                f"Ore: {player.num_ore}",
+                f"Grains: {player.num_grain}"
+            ]
+            for line in lines:
+                text_surf = font.render(line, True, self.player_colour[player.index])
+                self.dynamic_surface.blit(text_surf, (start_x, y))
+                y += line_height
+            y = start_y + player_spacing * (1 + player_index)
+
+
+
 
     # --- Functions used for testing --- #
     def testing_tiles(self):

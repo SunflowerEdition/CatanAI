@@ -8,6 +8,7 @@ class Node:
         """
         self.index = index
         self.edges = [] # Edges the node is touching
+        self.tiles = [] # Tiles the node is touching
         self.owned_by = None # Reference to the player that owns this edge
         self.city = False # True if city, false otherwise
 

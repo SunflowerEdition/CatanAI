@@ -74,12 +74,11 @@ class Board:
         legal_nodes = [True] * len(self.nodes)
 
         for node in self.nodes:
-            # If node is owned,
             if node.owned_by is not None:
-                # The node itself is not legal
+                # The node itself is not legal if owned
                 legal_nodes[node.index] = False
 
-                # All neighbouring nodes are illegal
+                # And all neighbouring nodes are illegal
                 for edge in node.edges:
                     neighbouring_node = edge.get_neighbour(node)
                     legal_nodes[neighbouring_node.index] = False

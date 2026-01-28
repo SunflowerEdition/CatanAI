@@ -28,11 +28,11 @@ class Game:
             node, edge = player.get_starting_position(self.board)
             node.set_owner(player)
             edge.set_owner(player)
-            print(f"Player {player.index} chooses node {node.index} and edge {edge.index}")
 
         # Get their second settlement and road
         for player in reversed(self.players):
             node, edge = player.get_starting_position(self.board)
             node.set_owner(player)
             edge.set_owner(player)
+            player.add_starting_resources(node)
             print(f"Player {player.index} chooses node {node.index} and edge {edge.index}")
