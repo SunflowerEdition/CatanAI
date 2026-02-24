@@ -138,6 +138,8 @@ class Renderer:
 
 
     def _draw_static_layer(self):
+        font = pygame.font.Font(None, 50)
+
         # Draw background for the board
         self.static_surface.fill((239, 218, 139))
 
@@ -156,6 +158,11 @@ class Renderer:
             rect = img.get_rect(topleft=(hex_x, hex_y))
             self.static_surface.blit(img, rect)
             self.tile_positions.append((hex_x, hex_y))
+
+            if tile.dice_value is not None:
+                text_surf = font.render(str(tile.dice_value), True, (255, 255, 255))
+                text_rect = text_surf.get_rect(center=rect.center)
+                self.static_surface.blit(text_surf, text_rect)
 
             if i == 2 or i == 11:
                 hex_x = self.hex_start_x - self.hex_width / 2  + centered_width

@@ -11,6 +11,9 @@ if __name__ == "__main__":
     game.run_starting_positions()
     render.render()
 
+    for tile in game.board.tiles:
+        print(tile.dice_value)
+
     # Run tests
     choice = ""
     while choice != "done":
